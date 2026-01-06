@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don't Outsource Thinking</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+
+            @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --accent-color: #ff3366;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(to right, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 8rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 70%);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Images */
+        .image-row {
+            width: 100%;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            
+            /* Gradient Border */
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent-color), #222);
+        }
+
+        .image-row img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.7s ease;
+            border-radius: 9px;
+        }
+
+        .image-row:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Video */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 0 40px rgba(255, 51, 102, 0.1);
+            border: 1px solid var(--glass-border);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Agent / Documents */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Agenda / Core Concepts */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .agenda-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agenda-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-color);
+        }
+
+        .card-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            line-height: 1;
+        }
+
+        .agenda-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .agenda-card p {
+            direction: rtl;
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .agenda-card .sub-text {
+            direction: rtl;
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+
+        .doc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Slides */
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .slide-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .slide-card:hover {
+            transform: scale(1.02);
+            z-index: 10;
+            border-color: var(--accent-color);
+        }
+
+        .slide-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-color);
+        }
+
+        .doc-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .doc-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            word-break: break-word;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Podcast */
+        .podcast-player {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .audio-visualizer {
+            width: 100%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .bar {
+            width: 6px;
+            background: var(--accent-color);
+            border-radius: 4px;
+            animation: equalize 1s infinite ease-in-out;
+        }
+
+        @keyframes equalize {
+            0%, 100% { height: 20%; opacity: 0.3; }
+            50% { height: 100%; opacity: 1; }
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 1rem;
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+        /* Media Grid (Video + Podcast) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 8rem;
+        }
+
+        .media-grid section {
+            margin-bottom: 0; /* Reset default section margin */
+        }
+
+        @media (max-width: 768px) {
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile Slider for Slides */
+            .slides-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 1rem;
+                padding-bottom: 1.5rem; /* Space for scrollbar/touch */
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none; /* Firefox */
+            }
+
+            .slides-grid::-webkit-scrollbar {
+                display: none; /* Chrome/Safari */
+            }
+            
+            .slide-card {
+                flex: 0 0 85%; /* Show a bit of the next slide */
+                scroll-snap-align: center;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-color);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 50px;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: color 0.3s;
+            z-index: 1001;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--accent-color);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-caption {
+            margin-top: 1rem;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Don't Outsource Thinking</h1>
+            <p style="font-size: 1.2rem; color: #888; max-width: 600px; margin: 0 auto;">
+                 توسعه نرم‌افزار از <span style="color:var(--accent-color)">تحلیل تا تحویل</span>  با هوش مصنوعی
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            ↓
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Images Section Part 1 -->
+        <section id="visuals-1">
+            <h2>Visuals</h2>
+            <div class="image-row">
+                <img src="poster.png" alt="تفکر را برون‌سپاری نکنید" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Agenda / Core Concepts Section -->
+        <section id="agenda">
+            <h2>Engineering Beyond the Vibe</h2>
+            <div class="agenda-grid">
+                <!-- Card 1 -->
+                <div class="agenda-card">
+                    <div class="card-number">01</div>
+                    <h3>No Vibe Allowed!</h3>
+                    <p>گذار از "Vibe Coding" به مهندسی هدفمند و ساختاریافته.</p>
+                    <p class="sub-text">در پروژه‌های پیچیده و واقعی، "حس خوب" یا "وایب" کافی نیست و باید ساختار و استراتژی داشته باشیم. هوش مصنوعی بدون استراتژی باعث تولید کدهای کثیف و بدهی فنی می‌شود.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="agenda-card">
+                    <div class="card-number">02</div>
+                    <h3>Don’t Outsource Think</h3>
+                    <p>هوش مصنوعی باید تفکر انسانی را تقویت کند، نه جایگزین آن شود.</p>
+                    <p class="sub-text">اگر درک شما از مسئله ضعیف باشد، هوش مصنوعی همان تفکر ناقص را با قدرت بیشتری بازتولید می‌کند. هم‌راستایی ذهنی از سوی انسان ضروری است.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="agenda-card">
+                    <div class="card-number">03</div>
+                    <h3>Context Engineering</h3>
+                    <p>مدیریت آگاهانه اطلاعات ورودی به مدل‌ها برای به دست آوردن بهترین خروجی.</p>
+                    <p class="sub-text">اطلاعات غیرضروری باید فشرده شوند تا مدل تنها داده‌های حیاتی و ضروری را دریافت کند.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="agenda-card">
+                    <div class="card-number">04</div>
+                    <h3>AI Dumb Zone</h3>
+                    <p>منطقه حماقت هوش مصنوعی وقتی که پنجره حافظه آن‌ها بیش از حد پر شود.</p>
+                    <p class="sub-text">وقتی ظرفیت کانتکست بیش از حد پر شود، مدل وارد "Dumb Zone" می‌شود و کیفیت کاهش می‌یابد.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="agenda-card">
+                    <div class="card-number">05</div>
+                    <h3>Who Lies The Most?</h3>
+                    <p>اهمیت مطابقت کد و مستندات.</p>
+                    <p class="sub-text">شیوه‌نامه طول عمر مستندات داخلی در کدبیس‌های بزرگ، چون سریعاً قدیمی می‌شوند.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="agenda-card">
+                    <div class="card-number">06</div>
+                    <h3>Onboarding Agents</h3>
+                    <p>آموزش ورود به کار برای ایجنت‌ها و آشنایی آن‌ها با پروژه.</p>
+                    <p class="sub-text">ایجنت‌ها باید ساختار مخزن (Repo) و زمینه پروژه را بشناسند. در غیر این صورت، وارد حالت توهم (Hallucination) خواهند شد.</p>
+                </div>
+                <!-- Card 7 -->
+                <div class="agenda-card">
+                    <div class="card-number">07</div>
+                    <h3>RPI in Your Flavor</h3>
+                    <p>چرخه تحقیق، طرح، و اجرا (Research -> Plan -> Implement).</p>
+                    <p class="sub-text">مناسب سازی ابزارها با نیازمندی ها و دانش فنی تیم و جلوگیری از Over Engineering.</p>
+                </div>
+                <!-- Card 8 -->
+                <div class="agenda-card">
+                    <div class="card-number">08</div>
+                    <h3>Cultural Change Hard</h3>
+                    <p>ادغام هوش مصنوعی در سازمان بیشتر یک چالش فرهنگی است تا فنی.</p>
+                    <p class="sub-text">تغییر باید از سطوح رهبری فنی شروع شود. تیم باید روش‌های همکاری خود را بر اساس سرعت بالای تولید کد توسط هوش مصنوعی بازتعریف کند.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Images Section Part 2 -->
+        <section id="visuals-2">
+            <div class="image-row">
+                <img src="unnamed.png" alt="تصویر سازی: مهندسی فراتر از جو و احساس" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <!-- Removed from here -->
+
+        <!-- Slides Section -->
+        <section id="slides">
+            <h2>Presentation Slides</h2>
+            <div class="slides-grid">
+                <div class="slide-card"><img src="slides/slide_1.png" alt="اسلاید ۱: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_2.png" alt="اسلاید ۲: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_3.png" alt="اسلاید ۳: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_4.png" alt="اسلاید ۴: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_5.png" alt="اسلاید ۵: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_6.png" alt="اسلاید ۶: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_8.png" alt="اسلاید ۸: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_9.png" alt="اسلاید ۹: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_10.png" alt="اسلاید ۱۰: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_11.png" alt="اسلاید ۱۱: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_12.png" alt="اسلاید ۱۲: مهندسی فراتر از وایب" loading="lazy"></div>
+                <div class="slide-card"><img src="slides/slide_13.png" alt="اسلاید ۱۳: مهندسی فراتر از وایب" loading="lazy"></div>
+            </div>
+        </section>
+
+        <!-- Agent / Documents Section -->
+        <section id="agent">
+            <h2>PDF Resources</h2>
+            <div class="agent-grid">
+                <div class="doc-card">
+                    <div class="doc-icon">📄</div>
+                    <div class="doc-title">Engineering Beyond the Vibe</div>
+                    <a href="Engineering_Beyond_the_Vibe.pdf" class="btn" target="_blank">Read PDF</a>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-icon">🧠</div>
+                    <div class="doc-title">Cognitive Architecture of Software Engineering</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 0.5rem;">معماری شناختی مهندسی نرم افزار در عصر هوش مصنوعی</div>
+                    <a href="معماری_شناختی_مهندسی_نرم_افزار_در_عصر_هوش_مصنوعی.pdf" class="btn" target="_blank">Read PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Images Section Part 3 -->
+        <section id="visuals-3">
+            <div class="image-row">
+                <img src="unnamed (1).png" alt="تصویر سازی: هوش مصنوعی در کدبیس شما" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Media Grid: Video & Podcast -->
+        <div class="media-grid">
+            <!-- Video Section -->
+            <section id="video">
+                <h2>Watch AI in Your Codebase</h2>
+                <div class="video-wrapper">
+                    <video controls poster="">
+                        <source src="هوش_مصنوعی_در_کدبیس_شما.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </section>
+
+            <!-- Podcast Section -->
+            <section id="podcast">
+                <h2>Listen to AI in SDLC</h2>
+                <div class="podcast-player">
+                    <div class="audio-visualizer">
+                        <!-- Generating bars via JS would be cleaner, but hardcoded for simplicity -->
+                        <div class="bar" style="animation-duration: 0.5s"></div>
+                        <div class="bar" style="animation-duration: 0.7s"></div>
+                        <div class="bar" style="animation-duration: 0.4s"></div>
+                        <div class="bar" style="animation-duration: 0.6s"></div>
+                        <div class="bar" style="animation-duration: 0.8s"></div>
+                        <div class="bar" style="animation-duration: 0.5s"></div>
+                        <div class="bar" style="animation-duration: 0.3s"></div>
+                        <div class="bar" style="animation-duration: 0.6s"></div>
+                        <div class="bar" style="animation-duration: 0.9s"></div>
+                        <div class="bar" style="animation-duration: 0.4s"></div>
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">AI in Software Development: Control or Independence?</h3>
+                    <p style="color: #888; margin-bottom: 2rem;">هوش مصنوعی در توسعه نرم افزار کنترل یا استقلال</p>
+                    <audio controls>
+                        <source src="هوش_مصنوعی_در_توسعه_نرم_افزار_کنترل_یا_استقلال.m4a" type="audio/mp4">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-nav lightbox-prev">&#10094;</div>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-nav lightbox-next">&#10095;</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Don't Outsource Thinking. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Simple visualizer animation pause when audio is paused
+        const audio = document.querySelector('audio');
+        const bars = document.querySelectorAll('.bar');
+        
+        audio.addEventListener('play', () => {
+            bars.forEach(bar => bar.style.animationPlayState = 'running');
+        });
+        
+        audio.addEventListener('pause', () => {
+            bars.forEach(bar => bar.style.animationPlayState = 'paused');
+        });
+
+        // Initialize paused
+        bars.forEach(bar => bar.style.animationPlayState = 'paused');
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeBtn = document.querySelector('.lightbox-close');
+        const prevBtn = document.querySelector('.lightbox-prev');
+        const nextBtn = document.querySelector('.lightbox-next');
+        
+        // Collect all images that should be in the lightbox (slides + visuals)
+        const slideImages = Array.from(document.querySelectorAll('.slide-card img'));
+        const visualImages = Array.from(document.querySelectorAll('.image-row img'));
+        const allImages = [...visualImages, ...slideImages];
+
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            const img = allImages[currentIndex];
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = img.alt || `Image ${currentIndex + 1}`;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % allImages.length;
+            openLightbox(currentIndex);
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+            openLightbox(currentIndex);
+        }
+
+        // Add click events to images
+        allImages.forEach((img, index) => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => openLightbox(index));
+        });
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNext();
+            if (e.key === 'ArrowLeft') showPrev();
+        });
+
+        // Dynamic Accent Color on Scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+
+            // Start at Hue 345 (Pink) and rotate to Hue 180 (Cyan)
+            // You can adjust the range to cycle through different colors
+            const startHue = 345;
+            const endHue = 180; 
+            
+            // Calculate current hue
+            // We use a bit of math to handle the wrap around if needed, but linear is fine here
+            const currentHue = startHue - (scrollPercent * (startHue - endHue));
+
+            document.documentElement.style.setProperty('--accent-color', `hsl(${currentHue}, 100%, 60%)`);
+        });
+    </script>
+</body>
+</html>
